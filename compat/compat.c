@@ -433,7 +433,7 @@ timegm(struct tm *tm)
 #endif
 
 int
-unsock_get_uid(int sock, uid_t *uid)
+nc_unsock_get_uid(int sock, uid_t *uid)
 {
     int r;
 

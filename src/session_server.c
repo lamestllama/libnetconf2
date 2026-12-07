@@ -3667,7 +3667,7 @@ nc_accept_unix_session(struct nc_session *session, int sock)
     size_t buf_len = 0;
 
     /* get UID of the connected peer on the socket */
-    if (unsock_get_uid(sock, &uid)) {
+    if (nc_unsock_get_uid(sock, &uid)) {
         ERR(session, "Failed to get UID of a socket (%s).", strerror(errno));
         goto error;
     }
