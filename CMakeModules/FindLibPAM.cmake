@@ -4,6 +4,7 @@
 #  LIBPAM_FOUND - system has LibPAM
 #  LIBPAM_INCLUDE_DIRS - the LibPAM include directory
 #  LIBPAM_LIBRARIES - link these to use LibPAM
+#  LibPAM::LibPAM - imported target of the library
 #
 #  Author Roman Janota <xjanot04@fit.vutbr.cz>
 #  Copyright (c) 2022 CESNET, z.s.p.o.
@@ -83,4 +84,11 @@ else()
   # show the LIBPAM_INCLUDE_DIR and LIBPAM_LIBRARY variables only in the advanced view
   mark_as_advanced(LIBPAM_INCLUDE_DIR LIBPAM_LIBRARY)
 
+endif()
+
+if(LIBPAM_FOUND AND NOT TARGET LibPAM::LibPAM)
+  add_library(LibPAM::LibPAM UNKNOWN IMPORTED)
+  set_target_properties(LibPAM::LibPAM PROPERTIES
+    IMPORTED_LOCATION "${LIBPAM_LIBRARIES}"
+    INTERFACE_INCLUDE_DIRECTORIES "${LIBPAM_INCLUDE_DIRS}")
 endif()

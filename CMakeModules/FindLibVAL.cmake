@@ -4,6 +4,7 @@
 #  LIBVAL_FOUND - system has LibVAL
 #  LIBVAL_INCLUDE_DIRS - the LibVAL include directory
 #  LIBVAL_LIBRARIES - link these to use LibVAL
+#  LibVAL::LibVAL - imported target of libval-threads and libsres
 #
 #  Author Michal Vasko <mvasko@cesnet.cz>
 #  Copyright (c) 2015 CESNET, z.s.p.o.
@@ -100,3 +101,9 @@ else()
 
 endif()
 
+if(LIBVAL_FOUND AND NOT TARGET LibVAL::LibVAL)
+  add_library(LibVAL::LibVAL INTERFACE IMPORTED)
+  set_target_properties(LibVAL::LibVAL PROPERTIES
+    INTERFACE_LINK_LIBRARIES "${LIBVAL_LIBRARIES}"
+    INTERFACE_INCLUDE_DIRECTORIES "${LIBVAL_INCLUDE_DIRS}")
+endif()
